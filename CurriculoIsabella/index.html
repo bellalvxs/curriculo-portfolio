@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Isabella Alves Florindo | Técnica em Desenvolvimento de Sistemas</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-color: #0b1120;
+      --bg-card: #131c31;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-glow: rgba(56, 189, 248, 0.45);
+      --border-color: rgba(255, 255, 255, 0.08);
+    }
+
+    body.light-mode {
+      --bg-color: #f1f5f9;
+      --bg-card: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --accent: #0284c7;
+      --accent-glow: rgba(2, 132, 199, 0.35);
+      --border-color: rgba(0, 0, 0, 0.08);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      transition: background 0.3s, color 0.3s;
+      overflow-x: hidden;
+    }
+
+    #particles-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* Navbar */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 18px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(11, 17, 32, 0.85);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    body.light-mode header {
+      background: rgba(241, 245, 249, 0.9);
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text-main);
+      letter-spacing: 1px;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 24px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .btn-contato {
+      background: var(--accent);
+      color: #0b1120;
+      padding: 8px 20px;
+      border-radius: 25px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .btn-contato:hover {
+      box-shadow: 0 0 15px var(--accent-glow);
+      transform: translateY(-2px);
+    }
+
+    .theme-toggle {
+      width: 52px;
+      height: 26px;
+      background: var(--bg-card);
+      border: 1px solid var(--accent);
+      border-radius: 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      padding: 3px;
+    }
+
+    .theme-circle {
+      width: 18px;
+      height: 18px;
+      background: var(--accent);
+      border-radius: 50%;
+      transition: transform 0.3s;
+    }
+
+    body.light-mode .theme-circle {
+      transform: translateX(25px);
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      padding: 120px 8% 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+    }
+
+    .hero-text {
+      max-width: 620px;
+    }
+
+    .hero-text .greeting {
+      color: var(--accent);
+      font-size: 1rem;
+      margin-bottom: 8px;
+    }
+
+    .hero-text h1 {
+      font-size: 3rem;
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+
+    .hero-text h1 span {
+      color: var(--accent);
+    }
+
+    .hero-text .role {
+      font-size: 1.2rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .hero-text p {
+      color: var(--text-muted);
+      line-height: 1.7;
+      font-size: 0.98rem;
+      margin-bottom: 28px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-outline {
+      border: 1.5px solid var(--text-muted);
+      color: var(--text-main);
+      padding: 11px 24px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0b1120;
+      padding: 11px 24px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 0 20px var(--accent-glow);
+      transform: translateY(-2px);
+    }
+
+    .hero-img img {
+      width: 320px;
+      height: 320px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 4px solid var(--accent);
+      box-shadow: 0 0 35px var(--accent-glow);
+    }
+
+    /* Seções */
+    section {
+      padding: 80px 8%;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .section-title span {
+      color: var(--accent);
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: var(--text-muted);
+      margin-bottom: 45px;
+      font-size: 0.95rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      padding: 26px;
+      border-radius: 16px;
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    .card h3 {
+      color: var(--accent);
+      margin-bottom: 10px;
+      font-size: 1.15rem;
+    }
+
+    .card p, .card li {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      line-height: 1.65;
+    }
+
+    .card ul {
+      padding-left: 18px;
+      margin-top: 8px;
+    }
+
+    .tag {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    /* Badges de Ferramentas */
+    .tools-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .tool-badge {
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      color: var(--text-main);
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 40px 8%;
+      border-top: 1px solid var(--border-color);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .social-links a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    @media (max-width: 850px) {
+      .hero {
+        flex-direction: column-reverse;
+        text-align: center;
+      }
+      .hero-buttons {
+        justify-content: center;
+      }
+      .hero-img img {
+        width: 240px;
+        height: 240px;
+      }
+      nav ul {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- Cabeçalho -->
+  <header>
+    <div class="logo"><span>IF</span></div>
+    <nav>
+      <ul>
+        <li><a href="#trajetoria">Formação</a></li>
+        <li><a href="#skills">Competências</a></li>
+        <li><a href="#ferramentas">Ferramentas</a></li>
+        <li><a href="#certificacoes">Certificações</a></li>
+        <li><a href="#projetos">Projetos</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <a href="#contato" class="btn-contato">Contato</a>
+      <div class="theme-toggle" id="theme-btn" title="Alternar tema">
+        <div class="theme-circle"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-text">
+      <p class="greeting">Olá, me chamo</p>
+      <h1>Isabella <br><span>Alves Florindo</span></h1>
+      <div class="role">Técnica em Desenvolvimento de Sistemas |</div>
+      <p>
+        Tenho 18 anos, sou formada no Ensino Médio integrado ao curso Técnico em Desenvolvimento de Sistemas pelo SESI/SENAI Diadema.
+        Tenho base prática em lógica de programação, desenvolvimento front-end e back-end, bancos de dados, testes,
+        versionamento e prototipagem. Busco minha primeira oportunidade profissional para construir soluções eficientes e evoluir na área de tecnologia.
+      </p>
+      <div class="hero-buttons">
+        <a href="Curriculo_Desenvolvimento_de_Sistemas.pdf" download class="btn-outline">Baixar currículo</a>
+        <a href="#projetos" class="btn-primary">Meus Projetos</a>
+      </div>
+    </div>
+    <div class="hero-img">
+      <img src="img/isabella.png.jpeg" onerror="this.src='https://placehold.co/320x320/131c31/38bdf8?text=Sua+Foto'" alt="Foto de Perfil">
+    </div>
+  </section>
+
+  <!-- Formação Acadêmica -->
+  <section id="trajetoria">
+    <h2 class="section-title">Formação <span>Acadêmica</span></h2>
+    <p class="section-subtitle">Base educacional e idiomas</p>
+
+    <div class="grid">
+      <div class="card">
+        <span class="tag">Concluído • 1.200h</span>
+        <h3>Técnico em Desenvolvimento de Sistemas</h3>
+        <p><strong>SENAI – Diadema, SP</strong></p>
+        <p>Formação completa focada em ferramentas de mercado para análise, projeto, desenvolvimento, testes, implantação e manutenção de softwares, aplicações web e móveis.</p>
+      </div>
+
+      <div class="card">
+        <span class="tag">Concluído</span>
+        <h3>Ensino Médio</h3>
+        <p><strong>SESI – Diadema, SP</strong></p>
+        <p>Formação integrada ao ensino técnico, fortalecendo raciocínio lógico, comunicação, trabalho colaborativo e resolução de problemas.</p>
+      </div>
+
+      <div class="card">
+        <span class="tag">Conclusão: 1º Sem/2027</span>
+        <h3>Inglês — Wizard & Kumon</h3>
+        <p><strong>Idiomas</strong></p>
+        <p>Cursando inglês na Wizard (término previsto para o 1º semestre de 2027), com experiência anterior de 2 anos pelo método Kumon.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hard Skills e Soft Skills -->
+  <section id="skills">
+    <h2 class="section-title">Competências <span>Técnicas & Comportamentais</span></h2>
+    <p class="section-subtitle">Hard Skills e Soft Skills adquiridas no curso de Desenvolvimento de Sistemas</p>
+
+    <div class="grid">
+      <div class="card">
+        <span class="tag">Hard Skills</span>
+        <h3>Lógica e Programação</h3>
+        <p>Desenvolver algoritmos, estruturar códigos limpos e aplicar linguagens de programação e frameworks para resolução de problemas.</p>
+      </div>
+
+      <div class="card">
+        <span class="tag">Hard Skills</span>
+        <h3>Front-end e Back-end</h3>
+        <p>Criar interfaces responsivas, aplicações web e móveis (mobile), além de integrar regras de negócio, APIs e servidores.</p>
+      </div>
+
+      <div class="card">
+        <span class="tag">Hard Skills</span>
+        <h3>Bancos de Dados</h3>
+        <p>Modelar, estruturar, organizar e consultar bases de dados relacionais e não relacionais integradas a sistemas e aplicativos.</p>
+      </div>
+
+      <div class="card">
+        <span class="tag">Hard Skills</span>
+        <h3>Qualidade, Testes e Manutenção</h3>
+        <p>Identificar e corrigir falhas (debugging), realizar testes de software e manter sistemas estáveis em operação.</p>
+      </div>
+
+      <div class="card">
+        <span class="tag">Hard Skills</span>
+        <h3>Segurança e Usabilidade</h3>
+        <p>Aplicar boas práticas de segurança da informação, integridade de dados, normas técnicas e princípios de experiência do usuário (UI/UX).</p>
+      </div>
+
+      <div class="card">
+        <span class="tag">Hard Skills</span>
+        <h3>Ferramentas e Ambientes</h3>
+        <p>Configurar ambientes de desenvolvimento completos e utilizar ferramentas profissionais de controle de versão e TIC.</p>
+      </div>
+
+      <div class="card">
+        <span class="tag">Soft Skills</span>
+        <h3>Trabalho Colaborativo e Metodologias Ágeis</h3>
+        <p>Atuar em equipe de forma organizada, colaborando no versionamento de código e gerenciando entregas em projetos de tecnologia.</p>
+      </div>
+
+      <div class="card">
+        <span class="tag">Soft Skills</span>
+        <h3>Resolução de Problemas e Inovação</h3>
+        <p>Planejar, prototipar e construir soluções práticas e criativas alinhadas às demandas reais do mercado.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ferramentas e Tecnologias -->
+  <section id="ferramentas">
+    <h2 class="section-title">Ferramentas & <span>Tecnologias</span></h2>
+    <p class="section-subtitle">Stack e aplicativos utilizados na minha formação técnica</p>
+
+    <div class="grid">
+      <div class="card">
+        <h3>Editores de Código e IDEs</h3>
+        <p>Ambientes de desenvolvimento para escrita, depuração e execução de aplicações:</p>
+        <div class="tools-wrapper">
+          <span class="tool-badge">VS Code</span>
+          <span class="tool-badge">Android Studio</span>
+          <span class="tool-badge">JavaScript</span>
+          <span class="tool-badge">Python</span>
+          <span class="tool-badge">Java</span>
+          <span class="tool-badge">C#</span>
+          <span class="tool-badge">PHP</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Controle de Versão e Colaboração</h3>
+        <p>Gerenciamento de código-fonte, histórico de alterações e trabalho em equipe:</p>
+        <div class="tools-wrapper">
+          <span class="tool-badge">Git</span>
+          <span class="tool-badge">GitHub</span>
+          <span class="tool-badge">GitLab</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Bancos de Dados</h3>
+        <p>Sistemas relacionais e não relacionais, além de clientes e gerenciadores visuais:</p>
+        <div class="tools-wrapper">
+          <span class="tool-badge">MySQL</span>
+          <span class="tool-badge">PostgreSQL</span>
+          <span class="tool-badge">MongoDB</span>
+          <span class="tool-badge">Modelagem DER</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Testes, APIs e Prototipagem</h3>
+        <p>Validação de endpoints, design de interfaces e diagramação de sistemas:</p>
+        <div class="tools-wrapper">
+          <span class="tool-badge">Postman</span>
+          <span class="tool-badge">Insomnia</span>
+          <span class="tool-badge">Figma</span>
+          <span class="tool-badge">UML / Diagramas</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Certificações SENAI -->
+  <section id="certificacoes">
+    <h2 class="section-title">Certificações <span>SENAI</span></h2>
+    <p class="section-subtitle">15 cursos complementares concluídos</p>
+
+    <div class="grid">
+      <div class="card">
+        <h3>Tecnologia e Inovação</h3>
+        <ul>
+          <li>Fluência - Fundamentos da Inteligência Artificial</li>
+          <li>Ética na Inteligência Artificial</li>
+          <li>Por Dentro da Segurança Cibernética</li>
+          <li>Desvendando a Indústria 4.0</li>
+          <li>Cidadania Digital e Uso Consciente da Internet</li>
+          <li>Excel Básico</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Gestão, Negócios e Sustentabilidade</h3>
+        <ul>
+          <li>Fundamentos de Gestão de Projetos Aplicados na Indústria</li>
+          <li>Design Thinking</li>
+          <li>Empreender SENAI</li>
+          <li>Geração de Valor Circular e Modelos de Negócios</li>
+          <li>Desvendando o ESG</li>
+          <li>Desvendando a Descarbonização</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Desenvolvimento Profissional e Normas</h3>
+        <ul>
+          <li>Gestão do Tempo</li>
+          <li>Compliance: Prevenir, Identificar e Corrigir</li>
+          <li>Competência Transversal - Segurança no Trabalho</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projetos -->
+  <section id="projetos">
+    <h2 class="section-title">Meus <span>Projetos</span></h2>
+    <p class="section-subtitle">Aplicações práticas desenvolvidas durante o curso</p>
+
+    <div class="grid">
+      <div class="card">
+        <span class="tag">Full Stack / TCC</span>
+        <h3>Projeto Integrador SENAI</h3>
+        <p>Descreva aqui o sistema, site ou aplicativo desenvolvido no curso técnico, destacando a integração entre front-end, back-end e banco de dados.</p>
+      </div>
+
+      <div class="card">
+        <span class="tag">Back-end & Banco de Dados</span>
+        <h3>API REST & CRUD Completo</h3>
+        <p>Sistema de gerenciamento de dados com operações completas, testado via Postman/Insomnia e integrado a banco de dados relacional.</p>
+      </div>
+
+      <div class="card">
+        <span class="tag">UI/UX & Front-end</span>
+        <h3>Protótipo e Interface Responsiva</h3>
+        <p>Interface projetada no Figma e implementada com foco em usabilidade, boas práticas e responsividade para diferentes telas.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contato -->
+  <footer id="contato">
+    <h2 class="section-title">Vamos <span>Conversar?</span></h2>
+    <p style="margin-bottom: 20px;">Disponível para oportunidades de Estágio, Jovem Aprendiz ou Desenvolvedor Júnior.</p>
+    <div class="social-links">
+      <a href="mailto:ialvesflorindo@gmail.com">E-mail</a>
+      <a href="https://github.com/bellalvxs" target="_blank">GitHub</a>
+      <a href="https://wa.me/5511940044802" target="_blank">WhatsApp</a>
+    </div>
+    <p>© 2026 - Desenvolvido por Isabella Alves Florindo</p>
+  </footer>
+
+  <!-- Script: Tema + Partículas -->
+  <script>
+    const themeBtn = document.getElementById('theme-btn');
+    themeBtn.addEventListener('click', () => {
+      document.body.classList.toggle('light-mode');
+    });
+
+    const canvas = document.getElementById('particles-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    class Particle {
+      constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.vx = (Math.random() - 0.5) * 0.7;
+        this.vy = (Math.random() - 0.5) * 0.7;
+        this.radius = 2;
+      }
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+        if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+        if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+      }
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+        ctx.fillStyle = '#38bdf8';
+        ctx.fill();
+      }
+    }
+
+    for (let i = 0; i < 75; i++) {
+      particles.push(new Particle());
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let i = 0; i < particles.length; i++) {
+        particles[i].update();
+        particles[i].draw();
+        for (let j = i + 1; j < particles.length; j++) {
+          const dx = particles[i].x - particles[j].x;
+          const dy = particles[i].y - particles[j].y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < 130) {
+            ctx.beginPath();
+            ctx.strokeStyle = `rgba(56, 189, 248, ${1 - dist / 130})`;
+            ctx.lineWidth = 0.6;
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(animate);
+    }
+    animate();
+  </script>
+</body>
+</html>
